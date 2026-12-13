@@ -37,9 +37,15 @@ fi
 rm -rf "$APP"
 osacompile -s -o "$APP" "$TMP/app.applescript"
 
-# Icon, name, and the sentence macOS shows if it asks for permission to read the project folder
-cp "$DIR/docs/icon/AppIcon.icns" "$APP/Contents/Resources/applet.icns"
+# Icon. osacompile adds an asset catalog (Assets.car) and a CFBundleIconName key, and recent
+# macOS prefers those over applet.icns, which would keep the generic applet icon. Remove them.
 PLIST="$APP/Contents/Info.plist"
+rm -f "$APP/Contents/Resources/Assets.car"
+plutil -remove CFBundleIconName "$PLIST" 2>/dev/null || true
+plutil -replace CFBundleIconFile -string "applet" "$PLIST"
+cp "$DIR/docs/icon/AppIcon.icns" "$APP/Contents/Resources/applet.icns"
+
+# Name, and the sentence macOS shows if it asks for permission to read the project folder
 plutil -replace CFBundleName -string "Captain Speaking" "$PLIST"
 plutil -replace CFBundleIdentifier -string "com.captainspeaking.desktop" "$PLIST"
 for key in NSDocumentsFolderUsageDescription NSDesktopFolderUsageDescription NSDownloadsFolderUsageDescription; do
@@ -47,6 +53,9 @@ for key in NSDocumentsFolderUsageDescription NSDesktopFolderUsageDescription NSD
 done
 codesign --force --deep -s - "$APP" >/dev/null 2>&1 || true
 touch "$APP"
+# Make macOS notice the new icon (if an old one is still shown, run: killall Finder)
+LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+[ -x "$LSREGISTER" ] && "$LSREGISTER" -f "$APP" >/dev/null 2>&1 || true
 
 echo "Installed: $APP"
 echo "Double-click it to start Captain Speaking."
