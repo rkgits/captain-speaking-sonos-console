@@ -9,7 +9,7 @@
     --wood-dark: #2b1608; --wood-mid: #4a2a14;
     --brass-hi: #f6dc83; --brass-mid: #c39a3a; --brass-lo: #6b4a08;
     --cream: #f4e0b8; --parchment: #d9b781; --ink: #1a0d05;
-    --led-green: #45e07a; --led-amber: #ffb84a;
+    --led-green: #45e07a; --led-amber: #ffb84a; --led-red: #ff4a3d;
     --font-read: "Gill Sans", "Gill Sans MT", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
@@ -28,19 +28,38 @@
   main { max-width: 880px; margin: 0 auto; }
 
   .plate {
-    text-align: center; padding: 18px 20px; margin-bottom: 24px; color: var(--ink);
+    text-align: center; padding: 18px 20px; margin-bottom: 20px; color: var(--ink);
     background: linear-gradient(180deg, var(--brass-hi), var(--brass-mid) 55%, var(--brass-lo));
     border: 2px solid #2a1408; border-radius: 6px;
     box-shadow: inset 0 1px 0 rgba(255,240,180,0.7), inset 0 -2px 4px rgba(0,0,0,0.4), 0 6px 18px rgba(0,0,0,0.5);
   }
   .plate h1 { font-size: 24px; letter-spacing: 0.3em; line-height: 1.15; text-shadow: 0 1px 0 rgba(255,255,255,0.35); }
-  .plate p { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 0.3em; margin-top: 6px; opacity: 0.75; text-transform: uppercase; }
+  .plate p { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 0.3em; margin-top: 6px; color: rgba(26,13,5,0.8); text-transform: uppercase; }
+
+  /* Status: indicator lamps, flat and not clickable */
+  .status {
+    display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 14px 18px; margin-bottom: 20px;
+    background: linear-gradient(180deg, #3a2211, #241207); border: 1px solid var(--ink); border-radius: 8px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+  }
+  .lamp { display: inline-flex; align-items: flex-start; gap: 10px; font-family: var(--font-read); font-size: 14px; line-height: 1.35; min-width: 0; }
+  .lamp .bulb {
+    flex: none; width: 14px; height: 14px; margin-top: 2px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #5a463a, #1a0d05 72%);
+    box-shadow: 0 0 0 2px #b8892f, 0 0 0 3px var(--ink), inset 0 2px 3px rgba(0,0,0,0.8);
+  }
+  .lamp.green .bulb { background: radial-gradient(circle at 35% 28%, #d8ffe3, var(--led-green) 50%, #0f5a22); box-shadow: 0 0 0 2px #b8892f, 0 0 0 3px var(--ink), 0 0 10px 2px rgba(69,224,122,0.6); }
+  .lamp.amber .bulb { background: radial-gradient(circle at 35% 28%, #fff0c8, var(--led-amber) 50%, #7a4a08); box-shadow: 0 0 0 2px #b8892f, 0 0 0 3px var(--ink), 0 0 10px 2px rgba(255,184,74,0.55); }
+  .lamp.red .bulb { background: radial-gradient(circle at 35% 28%, #ffd6cf, var(--led-red) 50%, #6b1b12); box-shadow: 0 0 0 2px #b8892f, 0 0 0 3px var(--ink), 0 0 10px 2px rgba(255,74,61,0.6); }
+  .lamp b { font-weight: 600; }
+  .lamp small { display: block; color: var(--parchment); font-size: 12px; }
 
   .card {
     background: linear-gradient(180deg, #5c3520, #2b1608);
     border: 2px solid var(--ink); border-radius: 10px; padding: 20px 22px; margin-bottom: 20px;
     box-shadow: inset 0 1px 0 rgba(255,200,140,0.15), inset 0 -3px 6px rgba(0,0,0,0.35), 0 6px 20px rgba(0,0,0,0.5);
   }
+  .card.second { padding: 16px 20px; }
   .label { font-family: "Courier New", monospace; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--brass-mid); display: block; margin-bottom: 6px; }
   .card h2 { font-family: var(--font-read); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
   .card p.hint { font-family: var(--font-read); font-size: 14px; color: var(--parchment); line-height: 1.45; }
@@ -55,6 +74,7 @@
     text-shadow: 0 0 6px rgba(255,180,50,0.6); text-decoration: none;
     box-shadow: inset 0 1px 2px rgba(0,0,0,0.7);
   }
+  .second .addr { font-size: 16px; padding: 10px 12px; }
   a.addr:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) { a.addr:hover { color: #ffd98f; } }
 
@@ -72,18 +92,39 @@
 
   .qr { flex: none; text-align: center; }
   .qr .tile { width: 168px; height: 168px; padding: 8px; background: #fff; border-radius: 6px; border: 3px solid #b8892f; box-shadow: 0 0 0 1px var(--ink), 0 4px 10px rgba(0,0,0,0.5); }
+  .second .qr .tile { width: 120px; height: 120px; padding: 6px; }
   .qr .tile svg { width: 100%; height: 100%; display: block; }
   .qr small { display: block; margin-top: 8px; font-family: var(--font-read); font-size: 12px; color: var(--parchment); }
 
   .all { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
   .all .label { margin: 0 6px 0 0; }
-  #status { min-height: 20px; font-family: "Courier New", monospace; font-size: 12px; color: var(--led-green); margin-bottom: 12px; }
+  #toast { min-height: 20px; font-family: "Courier New", monospace; font-size: 12px; color: var(--led-green); margin-bottom: 10px; }
   .note { font-family: var(--font-read); font-size: 13px; color: var(--parchment); line-height: 1.5; text-align: center; margin-top: 8px; }
   .note a { color: var(--brass-hi); }
-  .error { color: #ffd0c8; background: rgba(180,40,30,0.35); border: 1px solid #6b1b12; border-radius: 6px; padding: 14px 16px; font-family: var(--font-read); }
-  .skip { position: absolute; left: -999px; }
+  .error { color: #ffd0c8; background: rgba(180,40,30,0.35); border: 1px solid #6b1b12; border-radius: 6px; padding: 14px 16px; font-family: var(--font-read); margin-bottom: 20px; }
   @media (max-width: 520px) { .addr { font-size: 16px; } .plate h1 { font-size: 19px; } }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+  /* ---------- The printed sheet: minimal black on white, hidden on screen ---------- */
+  .sheet { display: none; }
+  @page { margin: 16mm; }
+  @media print {
+    html, body { background: #fff !important; color: #000 !important; min-height: 0; padding: 0; }
+    body { background-image: none !important; }
+    main { display: none !important; }
+    .sheet { display: block; text-align: center; font-family: Georgia, "Times New Roman", serif; color: #000; page-break-inside: avoid; }
+    .sheet h1 { font-size: 30pt; letter-spacing: 0.14em; text-transform: uppercase; margin: 6mm 0 2mm; font-weight: 700; }
+    .sheet .tag { font-size: 13pt; margin-bottom: 12mm; color: #333; }
+    .sheet .qrbox { display: inline-block; width: 8cm; height: 8cm; padding: 0; }
+    .sheet .qrbox svg { width: 100%; height: 100%; display: block; }
+    .sheet .scan { font-size: 14pt; margin: 5mm 0 4mm; }
+    .sheet .addr-print { font-family: "Courier New", monospace; font-size: 17pt; font-weight: 700; word-break: break-all; margin-bottom: 10mm; }
+    .sheet ol { text-align: left; display: inline-block; max-width: 15cm; font-size: 12.5pt; line-height: 1.5; margin-bottom: 9mm; padding-left: 6mm; }
+    .sheet ol li { margin-bottom: 2mm; }
+    .sheet .second-print { font-size: 11pt; color: #222; margin-bottom: 8mm; }
+    .sheet .second-print code { font-family: "Courier New", monospace; font-weight: 700; word-break: break-all; }
+    .sheet .foot { font-size: 10pt; color: #444; border-top: 0.4mm solid #999; padding-top: 4mm; }
+  }
 </style>
 </head>
 <body>
@@ -93,24 +134,29 @@
     <p>Share this address</p>
   </div>
 
-  <div id="status" role="status" aria-live="polite"></div>
+  <div id="status" class="status" aria-label="Status of Captain Speaking"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
   <div id="root"><p class="note">Looking up this computer's address…</p></div>
 
   <p class="note">These addresses only work for people on the <b>same Wi-Fi network</b> as this computer. Don't post them online.<br>
     <a href="/">Open the console</a> · <a href="/dashboard">Dashboard</a></p>
 </main>
 
+<section class="sheet" id="sheet" aria-hidden="true"></section>
+
 <script src="/static/vendor/qrcode.js"></script>
 <script>
 (function () {
   var root = document.getElementById('root');
   var statusEl = document.getElementById('status');
-  var info = null;
+  var toastEl = document.getElementById('toast');
+  var sheetEl = document.getElementById('sheet');
+  var info = null, shownKey = '';
 
   function say(msg) {
-    statusEl.textContent = msg;
+    toastEl.textContent = msg;
     clearTimeout(say.t);
-    say.t = setTimeout(function () { statusEl.textContent = ''; }, 2500);
+    say.t = setTimeout(function () { toastEl.textContent = ''; }, 2500);
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
@@ -128,18 +174,24 @@
     } else { fallback(); }
   }
 
-  function qrSvg(url) {
+  function qrSvg(url, margin) {
     try {
       var qr = qrcode(0, 'M');
       qr.addData(url); qr.make();
-      return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      return qr.createSvgTag({ cellSize: 4, margin: margin || 0, scalable: true });
     } catch (e) { return ''; }
   }
 
+  /* The secure address works for everything, so it is the main one. The plain address is second. */
+  function mainUrl(u) { return u.record || u.control; }
+
   function messageText(u) {
-    var t = 'Captain Speaking: control the speakers from any phone on this Wi-Fi: ' + u.control;
-    if (u.record) t += '\nTo record an announcement from a phone (secure page, accept the one-time certificate warning): ' + u.record;
-    return t;
+    if (u.record) {
+      return 'Captain Speaking: open this on your phone to control the speakers and record announcements (same Wi-Fi): ' + u.record +
+        '\nYour phone will warn that the site is not private. That is expected: on iPhone tap Show Details, then visit this website; on Android tap Advanced, then Proceed.' +
+        '\nWithout that warning (controls only, no recording): ' + u.control;
+    }
+    return 'Captain Speaking: control the speakers from any phone on this Wi-Fi: ' + u.control;
   }
 
   function actions(text, subject, withShare) {
@@ -152,47 +204,104 @@
     return h + '</div>';
   }
 
-  function card(label, title, hint, url, extra) {
+  function card(cls, label, title, hint, url) {
     var qr = qrSvg(url);
-    return '<section class="card">' +
+    return '<section class="card ' + cls + '">' +
       '<span class="label">' + esc(label) + '</span><h2>' + esc(title) + '</h2>' +
       '<div class="body"><div class="text">' +
         '<a class="addr" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>' +
         actions(url, 'Captain Speaking', true) +
-        '<p class="hint" style="margin-top:12px">' + hint + '</p>' + (extra || '') +
+        '<p class="hint" style="margin-top:12px">' + hint + '</p>' +
       '</div>' +
       (qr ? '<div class="qr"><div class="tile" role="img" aria-label="QR code for ' + esc(url) + '">' + qr + '</div><small>Scan with a phone camera</small></div>' : '') +
       '</div></section>';
   }
 
-  function render() {
-    var u = info.urls;
-    if (!info.ip) {
-      root.innerHTML = '<div class="error">This computer is not connected to a network, so there is no address to share yet. ' +
-        'Connect to Wi-Fi and reload this page.</div>';
+  function ago(sec) {
+    if (sec < 90) return 'under a minute';
+    var m = Math.round(sec / 60); if (m < 90) return m + ' min';
+    var h = Math.floor(sec / 3600), mm = Math.round((sec % 3600) / 60);
+    if (h < 48) return h + ' h' + (mm ? ' ' + mm + ' min' : '');
+    return Math.floor(h / 24) + ' days';
+  }
+
+  function lamp(color, html) { return '<span class="lamp ' + color + '"><span class="bulb" aria-hidden="true"></span><span>' + html + '</span></span>'; }
+
+  function renderStatus(ok) {
+    if (!ok || !info) {
+      statusEl.innerHTML = lamp('red', '<b>Server not reachable</b><small>Is Captain Speaking running? Open the app again.</small>');
       return;
     }
-    var html = '<div class="all"><span class="label">Share everything</span>' + actions(messageText(u), 'Captain Speaking', true).replace('<div class="actions">', '<div class="actions" style="display:contents">') + '</div>';
-    html += card('Control the music', 'Open on any phone or computer on this Wi-Fi',
-      'Volume, mute, grouping, play and pause, and the dashboard.', u.control);
+    var n = info.speakers.length, net = info.network || {};
+    var h = lamp('green', '<b>Running</b><small>Version ' + esc(info.version) + ' · up ' + esc(ago(info.uptime_seconds)) + '</small>');
+    if (n) h += lamp('green', '<b>' + n + ' speaker' + (n === 1 ? '' : 's') + ' found</b><small>' + esc(info.speakers.join(', ')) + '</small>');
+    else h += lamp('amber', '<b>No speakers found yet</b><small>Join the same Wi-Fi as your speakers. If you just did, open the <a href="/dashboard" style="color:var(--brass-hi)">Dashboard</a> and press Rescan.</small>');
+    h += info.urls.record ? lamp('green', '<b>Secure address on</b><small>Phones can record announcements</small>')
+                          : lamp('amber', '<b>Secure address off</b><small>Phones can control music but not record</small>');
+    var where = net.connection === 'wifi' ? (net.ssid ? 'Wi-Fi “' + net.ssid + '”' : 'Wi-Fi') : (net.connection === 'ethernet' ? 'Wired network' : 'Network');
+    h += info.ip ? lamp('green', '<b>' + esc(where) + '</b><small>' + esc(net.subnet || info.ip) + '</small>') : lamp('red', '<b>No network</b><small>Connect to Wi-Fi</small>');
+    statusEl.innerHTML = h;
+  }
+
+  function printSheet(u) {
+    var main = mainUrl(u), secure = !!u.record;
+    var steps = '<li>Join the same <b>Wi-Fi network</b> as this computer.</li>' +
+      '<li>Point your phone\'s <b>camera</b> at the code above, or type the address.</li>' +
+      (secure ? '<li>Your phone says the site is not private. That is expected, it is this computer\'s own certificate. ' +
+        '<b>iPhone:</b> Show Details, then visit this website. <b>Android:</b> Advanced, then Proceed.</li>' : '') +
+      '<li>Control the music, or open the <b>Attention</b> tab to record an announcement.</li>';
+    sheetEl.innerHTML = '<h1>Captain Speaking</h1><div class="tag">Control the speakers' + (secure ? ' and record announcements' : '') + ' from your phone</div>' +
+      '<div class="qrbox">' + qrSvg(main, 4) + '</div>' +
+      '<div class="scan">Scan to open</div><div class="addr-print">' + esc(main) + '</div>' +
+      '<ol>' + steps + '</ol>' +
+      (secure ? '<div class="second-print">Without the warning (controls only, no recording): <code>' + esc(u.control) + '</code></div>' : '') +
+      '<div class="foot">Works only on the same Wi-Fi network as the computer running Captain Speaking · Version ' + esc(info.version) + '</div>';
+  }
+
+  function renderAddresses() {
+    var u = info.urls;
+    if (!info.ip) {
+      root.innerHTML = '<div class="error">This computer is not connected to a network, so there is no address to share yet. Connect to Wi-Fi and this page will update.</div>';
+      sheetEl.innerHTML = '';
+      return;
+    }
+    var html = '<div class="all"><span class="label">Share</span>' + actions(messageText(u), 'Captain Speaking', true).replace('<div class="actions">', '<div class="actions" style="display:contents">') +
+      '<button class="btn" type="button" id="print">Print</button></div>';
     if (u.record) {
-      html += card('Record announcements', 'Open on a phone to use the microphone', 'Browsers only allow the microphone on secure pages, so this address starts with <b>https</b>. ' +
+      html += card('', 'Main address · share this one', 'Open on a phone to control the music and record announcements',
+        'Browsers only allow the microphone on secure pages, so this address starts with <b>https</b>. ' +
         'Your phone will warn that the certificate is not trusted. That is expected: it is your own computer\'s certificate. ' +
         'On iPhone tap <b>Show Details</b>, then <b>visit this website</b>. On Android tap <b>Advanced</b>, then <b>Proceed</b>.', u.record);
+      html += card('second', 'Second address', 'Without the certificate warning',
+        'Controls the music, but phones cannot use the microphone on this one.', u.control);
+    } else {
+      html += card('', 'Address', 'Open on any phone or computer on this Wi-Fi', 'Volume, mute, grouping, play and pause, and the dashboard.', u.control);
     }
     root.innerHTML = html;
+    printSheet(u);
+  }
+
+  function render(ok) {
+    renderStatus(ok);
+    if (!ok || !info) return;
+    var key = JSON.stringify([info.ip, info.urls]);
+    if (key !== shownKey) { shownKey = key; renderAddresses(); }   // only redraw when the address changes
   }
 
   root.addEventListener('click', function (e) {
     var c = e.target.closest('[data-copy]'); if (c) { copy(c.getAttribute('data-copy')); return; }
     var s = e.target.closest('[data-share]');
-    if (s && navigator.share) {
-      navigator.share({ title: 'Captain Speaking', text: s.getAttribute('data-share') }).catch(function () {});
-    }
+    if (s && navigator.share) { navigator.share({ title: 'Captain Speaking', text: s.getAttribute('data-share') }).catch(function () {}); return; }
+    if (e.target.closest('#print')) window.print();
   });
 
-  fetch('/share/info').then(function (r) { return r.json(); }).then(function (d) { info = d; render(); })
-    .catch(function () { root.innerHTML = '<div class="error">Could not reach the Captain Speaking server. Is it running?</div>'; });
+  function load() {
+    return fetch('/share/info', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (d) { info = d; render(true); })
+      .catch(function () { render(false); });
+  }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 5000);
 })();
 </script>
 </body>

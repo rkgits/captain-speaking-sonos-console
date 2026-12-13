@@ -28,6 +28,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 VERSION = "1.1.0"
+STARTED_AT = time.time()
 
 SOAP_TIMEOUT = 4.0
 REFRESH_INTERVAL = 2.0
@@ -1020,20 +1021,36 @@ async def share_page():
     return FileResponse(os.path.join(BASE, "static", "share.html"), headers={"Cache-Control": "no-cache"})
 
 
+_net_cache: tuple[float, dict] = (0.0, {})
+
+
+async def _cached_network_info(max_age: float = 30.0) -> dict:
+    """Network details change rarely, and the Share page asks every few seconds."""
+    global _net_cache
+    if time.time() - _net_cache[0] > max_age:
+        _net_cache = (time.time(), await asyncio.to_thread(get_network_info))
+    return _net_cache[1]
+
+
 @app.get("/share/info")
 async def share_info() -> dict:
-    """The addresses other devices on the same network can use right now."""
+    """The addresses other devices on the same network can use, and how the app is doing."""
     ip = await asyncio.to_thread(get_local_ip)
     host = ip or "localhost"
+    net = await _cached_network_info()
     return {
         "ip": ip,
         "version": VERSION,
+        "uptime_seconds": int(time.time() - STARTED_AT),
         "urls": {
             "computer": f"http://localhost:{PUBLIC_HTTP_PORT}",
             "control": f"http://{host}:{PUBLIC_HTTP_PORT}",
             "dashboard": f"http://{host}:{PUBLIC_HTTP_PORT}/dashboard",
             "record": f"https://{host}:{HTTPS_PORT}" if HTTPS_PORT else None,
         },
+        "speakers": sorted(d["name"] for d in STATE.devices.values()),
+        "error": STATE.last_error,
+        "network": {k: net.get(k) for k in ("connection", "ssid", "subnet")},
     }
 
 

@@ -26,6 +26,22 @@ def test_share_info_lists_the_addresses_other_devices_can_use(monkeypatch):
     assert info["version"] == A.VERSION
 
 
+def test_share_info_reports_how_the_app_is_doing(monkeypatch):
+    monkeypatch.setattr(A, "get_local_ip", lambda: "192.168.1.20")
+    monkeypatch.setattr(A, "_net_cache", (0.0, {}))
+    monkeypatch.setattr(A, "get_network_info", lambda: {"connection": "wifi", "ssid": None, "subnet": "192.168.1.0/24", "ip": "192.168.1.20"})
+    A.STATE.devices = {"R1": {"uuid": "R1", "name": "Kitchen", "ip": "192.168.1.30"}, "R2": {"uuid": "R2", "name": "Bedroom", "ip": "192.168.1.31"}}
+    A.STATE.last_error = None
+    try:
+        info = TestClient(A.app).get("/share/info").json()
+    finally:
+        A._reset_discovery()
+    assert info["speakers"] == ["Bedroom", "Kitchen"]
+    assert info["error"] is None
+    assert info["uptime_seconds"] >= 0
+    assert info["network"] == {"connection": "wifi", "ssid": None, "subnet": "192.168.1.0/24"}
+
+
 def test_share_info_has_no_secure_address_when_https_is_off(monkeypatch):
     monkeypatch.setattr(A, "get_local_ip", lambda: "192.168.1.20")
     monkeypatch.setattr(A, "HTTPS_PORT", 0)

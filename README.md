@@ -167,12 +167,20 @@ scripts/install-desktop-app.sh
 This creates **Captain Speaking.app** (with its own icon) on your Desktop. You only do this once.
 
 - **Double-click it.** It starts the server if it isn't running, then opens the **Share page** in your browser.
-- **The Share page** shows this computer's address as big clickable links, with **Copy**, **Message**, **Email** and **Share** buttons and a **QR code** you can scan with a phone camera. There is one address for controlling the music and one for recording announcements from a phone. You can open the page any time from the **Share** link at the top of the console, or at `http://localhost:8787/share`.
+- **The Share page** shows the address to give people, with **Copy**, **Message**, **Email** and **Share** buttons and a **QR code** you can scan with a phone camera. The **main address** is the secure `https://` one, because it does everything: control the music and record announcements. The plain `http://` address is listed second (no certificate warning, but no microphone). Open the page any time from the **Share** link at the top of the console, or at `http://localhost:8787/share`.
+- **Print** button: prints a clean one-page sheet (a large QR code, the address, and three short steps) to stick on a fridge or hand to guests. Speaker and network names are left off the printout.
+- **Status lamps** at the top show whether the app is running (with its version and uptime), how many speakers it found, whether the secure address is on, and which network the computer is on. The page refreshes them every few seconds.
 - **Double-click again** while it's running to reopen the Share page. It never starts a second copy.
 - **Quit it** (right-click its Dock icon, then Quit) to stop the server. It only stops a server it started itself, so one running in Terminal is left alone.
 - **To remove it,** drag the app to the Trash.
 
+**After restarting your computer:** click the app once. It starts everything from scratch (the server, the search for speakers, and a fresh certificate if your IP changed) and opens the Share page with the new address. Nothing else is needed.
+
+**To skip even that click,** add the app to your Login Items: open **System Settings**, then **General**, then **Login Items & Extensions**, press **+** under "Open at Login", and choose **Captain Speaking** from your Desktop. It then starts by itself every time you log in.
+
 The first time, if the project folder is in Documents, Desktop or Downloads, macOS asks whether Captain Speaking may access files there. Click **Allow**. The server's messages are written to `~/Library/Logs/captain-speaking.log`.
+
+If the app shows a plain, generic icon, run `scripts/install-desktop-app.sh` again and then `killall Finder` to refresh the Desktop.
 
 ### Stop
 
