@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b3b1c"/><stop offset="1" stop-color="#2b1608"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dc83"/><stop offset="0.55" stop-color="#c39a3a"/><stop offset="1" stop-color="#6b4a08"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.5" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#4a2a14"/><stop offset="1" stop-color="#1a0d05"/>
+    </radialGradient>
+    <linearGradient id="grille" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9b781"/><stop offset="0.5" stop-color="#fff2c8"/><stop offset="1" stop-color="#d9b781"/>
+    </linearGradient>
+  </defs>
+  <!-- wooden tile (macOS draws no mask for custom icons, so the corners are built in) -->
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#wood)"/>
+  <g stroke="#1a0d05" stroke-opacity="0.22" stroke-width="3">
+    <path d="M100 250H924M100 340H924M100 440H924M100 560H924M100 670H924M100 790H924"/>
+  </g>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="none" stroke="#1a0d05" stroke-width="8"/>
+  <!-- brass plate -->
+  <circle cx="512" cy="512" r="330" fill="url(#brass)" stroke="#2a1408" stroke-width="10"/>
+  <circle cx="512" cy="512" r="282" fill="url(#face)" stroke="#2a1408" stroke-width="8"/>
+  <!-- screws -->
+  <g fill="#c39a3a" stroke="#2a1408" stroke-width="4">
+    <circle cx="512" cy="215" r="14"/><circle cx="512" cy="809" r="14"/><circle cx="215" cy="512" r="14"/><circle cx="809" cy="512" r="14"/>
+  </g>
+  <!-- vintage broadcast microphone -->
+  <g stroke="#1a0d05" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M382 500a130 130 0 0 0 260 0" fill="none" stroke="#c39a3a" stroke-width="22"/>
+    <path d="M512 630v78M440 710h144" fill="none" stroke="#c39a3a" stroke-width="22"/>
+    <rect x="432" y="296" width="160" height="236" rx="80" fill="url(#grille)" stroke="#2a1408" stroke-width="12"/>
+    <g stroke="#2a1408" stroke-width="7" opacity="0.55" fill="none">
+      <path d="M446 372h132M442 420h140M442 468h140M452 514h120"/>
+      <path d="M512 300v230M470 306v224M554 306v224"/>
+    </g>
+  </g>
+  <!-- sound waves -->
+  <g fill="none" stroke="#f6dc83" stroke-width="16" stroke-linecap="round" opacity="0.9">
+    <path d="M668 400q34 52 0 104"/><path d="M706 366q60 86 0 172"/>
+    <path d="M356 400q-34 52 0 104"/><path d="M318 366q-60 86 0 172"/>
+  </g>
+</svg>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Captain Speaking · Share</title>
+<style>
+  :root {
+    --wood-dark: #2b1608; --wood-mid: #4a2a14;
+    --brass-hi: #f6dc83; --brass-mid: #c39a3a; --brass-lo: #6b4a08;
+    --cream: #f4e0b8; --parchment: #d9b781; --ink: #1a0d05;
+    --led-green: #45e07a; --led-amber: #ffb84a;
+    --font-read: "Gill Sans", "Gill Sans MT", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif; color: var(--cream);
+    padding: 28px 16px 56px; min-height: 100vh;
+    background-color: var(--wood-mid);
+    background-image:
+      radial-gradient(ellipse at 50% 15%, rgba(200,140,70,0.35), transparent 60%),
+      repeating-linear-gradient(89deg, rgba(20,10,5,0.35) 0, rgba(20,10,5,0.35) 1px, transparent 1px, transparent 4px,
+        rgba(20,10,5,0.18) 4px, rgba(20,10,5,0.18) 5px, transparent 5px, transparent 11px),
+      linear-gradient(180deg, var(--wood-mid), var(--wood-dark));
+    background-attachment: fixed;
+  }
+  main { max-width: 880px; margin: 0 auto; }
+
+  .plate {
+    text-align: center; padding: 18px 20px; margin-bottom: 24px; color: var(--ink);
+    background: linear-gradient(180deg, var(--brass-hi), var(--brass-mid) 55%, var(--brass-lo));
+    border: 2px solid #2a1408; border-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,240,180,0.7), inset 0 -2px 4px rgba(0,0,0,0.4), 0 6px 18px rgba(0,0,0,0.5);
+  }
+  .plate h1 { font-size: 24px; letter-spacing: 0.3em; line-height: 1.15; text-shadow: 0 1px 0 rgba(255,255,255,0.35); }
+  .plate p { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 0.3em; margin-top: 6px; opacity: 0.75; text-transform: uppercase; }
+
+  .card {
+    background: linear-gradient(180deg, #5c3520, #2b1608);
+    border: 2px solid var(--ink); border-radius: 10px; padding: 20px 22px; margin-bottom: 20px;
+    box-shadow: inset 0 1px 0 rgba(255,200,140,0.15), inset 0 -3px 6px rgba(0,0,0,0.35), 0 6px 20px rgba(0,0,0,0.5);
+  }
+  .label { font-family: "Courier New", monospace; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--brass-mid); display: block; margin-bottom: 6px; }
+  .card h2 { font-family: var(--font-read); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .card p.hint { font-family: var(--font-read); font-size: 14px; color: var(--parchment); line-height: 1.45; }
+  .body { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .body .text { flex: 1 1 320px; min-width: 0; }
+
+  /* The address: a recessed display, clearly not a button */
+  .addr {
+    display: block; word-break: break-all; padding: 12px 14px; margin-bottom: 14px;
+    font-family: "Courier New", monospace; font-size: 20px; letter-spacing: 0.03em; color: var(--led-amber);
+    background: linear-gradient(180deg, #2a1408, #100804); border: 1px solid var(--ink); border-radius: 3px;
+    text-shadow: 0 0 6px rgba(255,180,50,0.6); text-decoration: none;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.7);
+  }
+  a.addr:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { a.addr:hover { color: #ffd98f; } }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: bold;
+    padding: 9px 14px; border-radius: 4px; border: 1px solid var(--ink); cursor: pointer; color: var(--ink); text-decoration: none;
+    background: linear-gradient(180deg, var(--brass-hi), var(--brass-mid) 55%, var(--brass-lo));
+    box-shadow: inset 0 1px 0 rgba(255,240,180,0.6), inset 0 -2px 2px rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.4);
+    transition: transform 140ms var(--ease-out); display: inline-block;
+  }
+  .btn:active { transform: translateY(1px); box-shadow: inset 0 2px 3px rgba(0,0,0,0.4); }
+  .btn:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; }
+  .btn.primary { background: linear-gradient(180deg, #86c88a, #2c6b30); color: #f0fff0; text-shadow: 0 1px 0 rgba(0,0,0,0.25); }
+
+  .qr { flex: none; text-align: center; }
+  .qr .tile { width: 168px; height: 168px; padding: 8px; background: #fff; border-radius: 6px; border: 3px solid #b8892f; box-shadow: 0 0 0 1px var(--ink), 0 4px 10px rgba(0,0,0,0.5); }
+  .qr .tile svg { width: 100%; height: 100%; display: block; }
+  .qr small { display: block; margin-top: 8px; font-family: var(--font-read); font-size: 12px; color: var(--parchment); }
+
+  .all { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+  .all .label { margin: 0 6px 0 0; }
+  #status { min-height: 20px; font-family: "Courier New", monospace; font-size: 12px; color: var(--led-green); margin-bottom: 12px; }
+  .note { font-family: var(--font-read); font-size: 13px; color: var(--parchment); line-height: 1.5; text-align: center; margin-top: 8px; }
+  .note a { color: var(--brass-hi); }
+  .error { color: #ffd0c8; background: rgba(180,40,30,0.35); border: 1px solid #6b1b12; border-radius: 6px; padding: 14px 16px; font-family: var(--font-read); }
+  .skip { position: absolute; left: -999px; }
+  @media (max-width: 520px) { .addr { font-size: 16px; } .plate h1 { font-size: 19px; } }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="plate">
+    <h1>CAPTAIN SPEAKING</h1>
+    <p>Share this address</p>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="root"><p class="note">Looking up this computer's address…</p></div>
+
+  <p class="note">These addresses only work for people on the <b>same Wi-Fi network</b> as this computer. Don't post them online.<br>
+    <a href="/">Open the console</a> · <a href="/dashboard">Dashboard</a></p>
+</main>
+
+<script src="/static/vendor/qrcode.js"></script>
+<script>
+(function () {
+  var root = document.getElementById('root');
+  var statusEl = document.getElementById('status');
+  var info = null;
+
+  function say(msg) {
+    statusEl.textContent = msg;
+    clearTimeout(say.t);
+    say.t = setTimeout(function () { statusEl.textContent = ''; }, 2500);
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function copy(text) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      say(ok ? 'Copied to the clipboard' : 'Could not copy. Select the address and copy it by hand.');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { say('Copied to the clipboard'); }, fallback);
+    } else { fallback(); }
+  }
+
+  function qrSvg(url) {
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(url); qr.make();
+      return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) { return ''; }
+  }
+
+  function messageText(u) {
+    var t = 'Captain Speaking: control the speakers from any phone on this Wi-Fi: ' + u.control;
+    if (u.record) t += '\nTo record an announcement from a phone (secure page, accept the one-time certificate warning): ' + u.record;
+    return t;
+  }
+
+  function actions(text, subject, withShare) {
+    var enc = encodeURIComponent;
+    var h = '<div class="actions">' +
+      '<button class="btn primary" type="button" data-copy="' + esc(text) + '">Copy</button>' +
+      '<a class="btn" href="sms:?&body=' + enc(text) + '">Message</a>' +
+      '<a class="btn" href="mailto:?subject=' + enc(subject) + '&body=' + enc(text) + '">Email</a>';
+    if (withShare && navigator.share) h += '<button class="btn" type="button" data-share="' + esc(text) + '">Share…</button>';
+    return h + '</div>';
+  }
+
+  function card(label, title, hint, url, extra) {
+    var qr = qrSvg(url);
+    return '<section class="card">' +
+      '<span class="label">' + esc(label) + '</span><h2>' + esc(title) + '</h2>' +
+      '<div class="body"><div class="text">' +
+        '<a class="addr" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>' +
+        actions(url, 'Captain Speaking', true) +
+        '<p class="hint" style="margin-top:12px">' + hint + '</p>' + (extra || '') +
+      '</div>' +
+      (qr ? '<div class="qr"><div class="tile" role="img" aria-label="QR code for ' + esc(url) + '">' + qr + '</div><small>Scan with a phone camera</small></div>' : '') +
+      '</div></section>';
+  }
+
+  function render() {
+    var u = info.urls;
+    if (!info.ip) {
+      root.innerHTML = '<div class="error">This computer is not connected to a network, so there is no address to share yet. ' +
+        'Connect to Wi-Fi and reload this page.</div>';
+      return;
+    }
+    var html = '<div class="all"><span class="label">Share everything</span>' + actions(messageText(u), 'Captain Speaking', true).replace('<div class="actions">', '<div class="actions" style="display:contents">') + '</div>';
+    html += card('Control the music', 'Open on any phone or computer on this Wi-Fi',
+      'Volume, mute, grouping, play and pause, and the dashboard.', u.control);
+    if (u.record) {
+      html += card('Record announcements', 'Open on a phone to use the microphone', 'Browsers only allow the microphone on secure pages, so this address starts with <b>https</b>. ' +
+        'Your phone will warn that the certificate is not trusted. That is expected: it is your own computer\'s certificate. ' +
+        'On iPhone tap <b>Show Details</b>, then <b>visit this website</b>. On Android tap <b>Advanced</b>, then <b>Proceed</b>.', u.record);
+    }
+    root.innerHTML = html;
+  }
+
+  root.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copy]'); if (c) { copy(c.getAttribute('data-copy')); return; }
+    var s = e.target.closest('[data-share]');
+    if (s && navigator.share) {
+      navigator.share({ title: 'Captain Speaking', text: s.getAttribute('data-share') }).catch(function () {});
+    }
+  });
+
+  fetch('/share/info').then(function (r) { return r.json(); }).then(function (d) { info = d; render(); })
+    .catch(function () { root.innerHTML = '<div class="error">Could not reach the Captain Speaking server. Is it running?</div>'; });
+})();
+</script>
+</body>
+</html>
