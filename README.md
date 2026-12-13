@@ -45,7 +45,7 @@ Record a message in your browser, optionally wrapped in an airplane chime, and i
 
 - [Screenshots](#screenshots)
 - [Is my setup supported?](#is-my-setup-supported)
-- [Quick start](#quick-start) (including start at login, stop and uninstall)
+- [Quick start](#quick-start) (including a Mac app icon, start at login, stop and uninstall)
 - [Everything you need to install](#everything-you-need-to-install)
 - [Running on your local network](#running-on-your-local-network)
 - [How it works](#how-it-works)
@@ -57,6 +57,7 @@ Record a message in your browser, optionally wrapped in an airplane chime, and i
 - [Tests](#tests)
 - [Project layout](#project-layout)
 - [Security note](#security-note)
+- [Third-party code](#third-party-code)
 - [Contributing and security](#contributing-and-security)
 - [License](#license)
 - [Roadmap and credits](#roadmap-and-credits)
@@ -155,8 +156,27 @@ scripts/install-launch-agent.sh
 
 Captain Speaking then starts whenever you log in and restarts itself if it stops. Its log is at `~/Library/Logs/captain-speaking.log`. The computer must stay awake to serve announcements, so turn off sleep in System Settings, Energy, if it's a dedicated machine.
 
+### A Mac app icon: click to start and share the address
+
+If you'd rather not use Terminal, add an app to your Desktop:
+
+```bash
+scripts/install-desktop-app.sh
+```
+
+This creates **Captain Speaking.app** (with its own icon) on your Desktop. You only do this once.
+
+- **Double-click it.** It starts the server if it isn't running, then opens the **Share page** in your browser.
+- **The Share page** shows this computer's address as big clickable links, with **Copy**, **Message**, **Email** and **Share** buttons and a **QR code** you can scan with a phone camera. There is one address for controlling the music and one for recording announcements from a phone. You can open the page any time from the **Share** link at the top of the console, or at `http://localhost:8787/share`.
+- **Double-click again** while it's running to reopen the Share page. It never starts a second copy.
+- **Quit it** (right-click its Dock icon, then Quit) to stop the server. It only stops a server it started itself, so one running in Terminal is left alone.
+- **To remove it,** drag the app to the Trash.
+
+The first time, if the project folder is in Documents, Desktop or Downloads, macOS asks whether Captain Speaking may access files there. Click **Allow**. The server's messages are written to `~/Library/Logs/captain-speaking.log`.
+
 ### Stop
 
+- **Started with the Mac app:** right-click its Dock icon and choose **Quit**.
 - **Started with `start.command`:** press **Ctrl-C** in its window, or close the window.
 - **Running at login:** `scripts/uninstall-launch-agent.sh` stops it and removes it from login items.
 - **Not sure what is running?** `lsof -nP -iTCP:8787 -sTCP:LISTEN` shows the process using the port. Stop it with `kill <PID>` using the number it shows.
@@ -384,6 +404,10 @@ app.py               FastAPI app: Sonos control, discovery, announcements
 static/index.html    Single-page UI
 static/              Chime and hero image
 start.command        One-step start (sets up on first run)
+scripts/install-desktop-app.sh     Put a Captain Speaking app on the Mac Desktop
+scripts/desktop-app.applescript    Source of that app
+static/share.html    The Share page (links, QR code, copy and send buttons)
+docs/icon/           App icon (SVG source, built .icns and the script that builds it)
 scripts/install-launch-agent.sh    Start at login, restart if it stops
 scripts/uninstall-launch-agent.sh  Stop and remove the login item
 scripts/deploy.sh    Deploy to staging or production
@@ -401,6 +425,12 @@ certs/               Self-signed TLS cert (created by deploy, git-ignored)
 ## Security note
 
 The app has **no login**. Anyone who can reach its port can control your speakers and broadcast audio through them. Run it only on a trusted home network, and never expose it to the internet.
+
+---
+
+## Third-party code
+
+The QR code on the Share page is drawn by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT License), included in `static/vendor/` with its license notice. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
 ---
 

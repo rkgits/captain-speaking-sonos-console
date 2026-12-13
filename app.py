@@ -1014,6 +1014,29 @@ async def album_art(uuid: str):
     return Response(r.content, media_type=ctype, headers={"Cache-Control": "max-age=3600"})
 
 
+@app.get("/share")
+async def share_page():
+    """A page with the app's addresses as links, QR codes and share buttons."""
+    return FileResponse(os.path.join(BASE, "static", "share.html"), headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/share/info")
+async def share_info() -> dict:
+    """The addresses other devices on the same network can use right now."""
+    ip = await asyncio.to_thread(get_local_ip)
+    host = ip or "localhost"
+    return {
+        "ip": ip,
+        "version": VERSION,
+        "urls": {
+            "computer": f"http://localhost:{PUBLIC_HTTP_PORT}",
+            "control": f"http://{host}:{PUBLIC_HTTP_PORT}",
+            "dashboard": f"http://{host}:{PUBLIC_HTTP_PORT}/dashboard",
+            "record": f"https://{host}:{HTTPS_PORT}" if HTTPS_PORT else None,
+        },
+    }
+
+
 @app.get("/")
 async def root():
     # no-cache: browsers must revalidate, so an upgraded app is never shown with its old page code
